@@ -1,0 +1,23 @@
+# Configuración de Netlify para Black Wolf Security
+
+[build]
+  # Directorio de publicación (donde se construye la aplicación)
+  publish = "dist"
+  
+  # Comando de construcción
+  command = "npm run build"
+
+# Configuración de redirecciones para SPA (Single Page Application)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de seguridad
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
